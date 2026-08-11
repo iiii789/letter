@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>你有一封信件</title>
+    <!-- 引入在线手写字体，所有手机都生效 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background: #f8efe0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: "PingFang SC","Microsoft Yahei", sans-serif;
+        }
+        .envelope-box {
+            text-align: center;
+            cursor: pointer;
+        }
+        .tip-text {
+            font-size: 24px;
+            color: #8b5a2b;
+            margin-bottom: 24px;
+        }
+        .envelope {
+            width: 220px;
+            height: 160px;
+            background:#d4a76a;
+            border-radius: 0 0 8px 8px;
+            position: relative;
+            margin:0 auto;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+        .envelope:hover{
+            transform: translateY(-6px);
+        }
+        .envelope::before{
+            content:"";
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:90px;
+            background:#c49558;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+        }
+        .modal{
+            display:none;
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,0.45);
+            align-items:center;
+            justify-content:center;
+            z-index:99;
+            padding:20px;
+        }
+        .letter-card{
+            width:100%;
+            max-width:520px;
+            max-height:85vh;
+            background:#fffbf2;
+            padding:30px 24px;
+            border-radius:12px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.2);
+            overflow-y:auto;
+        }
+        /* 强制使用网络手写字体，不受手机系统干扰 */
+        .letter-content{
+            font-family: 'ZCOOL KuaiLe', cursive;
+            font-size:17px;
+            line-height:2.1;
+            color:#2c2218;
+            white-space:pre-line;
+        }
+        .close-btn{
+            margin-top:24px;
+            padding:9px 22px;
+            border:none;
+            background:#b88646;
+            color:white;
+            border-radius:6px;
+            cursor:pointer;
+            font-size:16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="envelope-box" id="openBtn">
+        <div class="tip-text">✉️ 你有一封信件</div>
+        <div class="envelope"></div>
+        <p style="margin-top:16px;color:#777">点击信封查看</p>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="letter-card">
+<div class="letter-content">
+哈喽，曹书琦：
+
+我有好多话想说给你听，但每一次一到关键时刻我就嘴笨得要命，或者脑子里关于你和我的念头太多太乱，总是没法在最准确的时刻把它们表达出来。但文字比声音更诚实，它们不会因为紧张而发抖，不会因为怕说错就中途转弯。所以我写，写很多很多，写到你终于相信为止，把这些细碎又冗长的念头，一点点地告诉你。
+
+我喜欢你，真的好喜欢。
+
+要细说喜欢你什么——我喜欢你的坚强、善良、热情开朗、幽默可爱、敏感细腻、清醒上进。这是我所看到的，一部分的你。而在那些我还未曾注视过的角落里，我也充满好奇，并愿意去拥抱、去爱一个完整的你。
+
+但喜欢的同时，我也在害怕。
+我害怕你的坚强，会让你在难受的时候选择偷偷忍耐，或者在某些时候透支自己的身体；我担心你的善良，会让你在面对我们之间的磨合时，总想着迁就我、让我保持原样，宁愿自己委屈；我害怕你的热情开朗，会让你在社交中对所有人都一样好，反而忽略了自己的感受。怕你对自己要求太高，把所有的压力都揽在自己肩上，累到不行了也舍不得停下来。我也希望你的幽默和可爱，在对着我的时候是最放松、最不设防的那种。
+
+我想对你说，敏感细腻既是一份幸运的礼物，也是一件很累人的事。轻易察觉到别人情绪的变化，会让你不知不觉消耗自己，甚至变得只想一个人待着。但我想和你产生牵绊，我想成为那个能为你分担忧伤、带来快乐的人，在你遇到问题的时候可以挡在你面前的人，让你想起我时觉得踏实又温暖。
+
+这时候或许你又要说“不用啦，仑仑你开心就好”。但就像你的情绪会被我所牵动一样，我也在感知着你的每一处波动，去思考、去寻找能让我们两个人一起开心的方式。我有时候不善表达，这一点我们俩有点像，但又不完全一样——我害怕自己说出口的话，会给别人带来意想不到的重量，我担心我对你的关心和喜欢，表达出来会变成打扰，或者显得假模假样。我希望成为你的依靠，但我知道和你比起来，我还不够像一个大人。如果我说出“要保护你”“要给你幸福”这种话，你会不会把它当成我幼稚的玩笑呢？也许我现在还不够强大，很多事情上还没办法真正帮你挡掉什么，但我会一直朝那个方向走，一直一直。
+
+在见不到你的时候，我会感到无力。尤其是想到你出国之后，如果你遇到了什么事，我能给予的只有文字和声音。而关于工作、关于人情世故，我甚至给不出比你更成熟的建议——那这样的我，要怎么成为你的依靠呢？好像我能做的，只有承接你的情绪，无论快乐还是难过，无论事情是大是小。甚至当你自己也说不清楚为什么不开心的时候，我希望你不会觉得无人可说，而是可以想到我。我想给你慰藉和能量，这大概是我能为你做的最重要的事了。
+
+可我好像也没有做好，好像还是让你受了委屈。我那些过分的小心翼翼，在你那里或许变成了一种忽视和不关心。对不起。
+
+我会慢慢慢慢学着去说。我们彼此之间，再走近一点、再近一点，是不是你就能明白——在我那些沉默的空白里，脑子里也全都是你呢？我也会努力丢掉自己那些乱七八糟的想法，把真正想说的话，好好地传达给你。
+
+承诺的话，只在爱你的时候才有效——你会这么想对吧？那我这样说吧——我会一直喜欢你。不是永远那种虚无缥缈的“永远”，是今天、明天、后天，一天接一天，像呼吸一样自然的事。能喜欢你，以及被你喜欢，对我来说都是无比珍贵的幸运和快乐。所以你不要有压力，你只要好好做自己，好好吃饭，好好休息，在觉得累的时候，记得有个人在想着你——想着你那边几点钟，想着你是不是又到吃饭时间啦，想着今天你能不能早一点下班休息呢？想着你跑步运动别受伤……在每一天早上醒来的时候，都知道这世界上有一个人，是确定无疑地站在你这边的。
+
+等你回家，工作顺利，照顾好自己。
+记得想我。
+</div>
+            <div style="text-align:center">
+                <button class="close-btn" id="closeBtn">关闭信件</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+    const openBtn = document.getElementById('openBtn');
+    const modal = document.getElementById('modal');
+    const closeBtn = document.getElementById('closeBtn');
+
+    openBtn.onclick = ()=>{
+        modal.style.display = 'flex';
+    }
+    closeBtn.onclick = ()=>{
+        modal.style.display = 'none';
+    }
+    modal.onclick = (e)=>{
+        if(e.target === modal){
+            modal.style.display = 'none';
+        }
+    }
+</script>
+</body>
+</html>
